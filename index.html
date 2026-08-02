@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viento Errante — Session mead 100% en frío · Punta Arenas</title>
+<meta name="description" content="Session mead artesanal de 5,2% elaborado 100% en frío en Punta Arenas, Magallanes. Sin pasteurizar, carbonatación natural, naturalmente sin gluten.">
+<meta property="og:title" content="Viento Errante — El mead que se toma como cerveza">
+<meta property="og:description" content="Session mead 100% en frío, elaborado en Punta Arenas, Magallanes. Nunca sobre 40 °C.">
+<meta property="og:type" content="website">
+<style>
+/* ─────────────────────────────────────────────────────────
+   VIENTO ERRANTE · el pliego
+
+   Un solo mundo visual, a propósito: tinta negra sobre papel.
+   El fondo de la página vale exactamente lo mismo que el papel
+   de las estampas (#F2EFE6), así las láminas no tienen borde
+   y sus líneas de viento continúan en el viento dibujado
+   detrás de toda la hoja. Por eso no hay tema oscuro: invertir
+   la página rompería esa continuidad.
+   ───────────────────────────────────────────────────────── */
+
+:root{
+  --paper:      #F2EFE6;   /* = PAPEL en el script que genera las estampas */
+  --wash:       rgba(20,24,26,.035);
+  --ink:        #14181A;
+  --ink-soft:   rgba(20,24,26,.72);
+  --steel:      #5E6E75;
+  --amber:      #9C5D14;
+  --rule:       rgba(20,24,26,.18);
+  --wind:       rgba(20,24,26,.17);
+
+  --font-display: "Bodoni MT","Bodoni 72",Didot,"Playfair Display",Georgia,"Times New Roman",serif;
+  --font-body:    "Segoe UI","Avenir Next","Helvetica Neue",system-ui,-apple-system,sans-serif;
+  --font-mono:    ui-monospace,"Cascadia Mono",Consolas,"SF Mono","DejaVu Sans Mono",monospace;
+
+  --wrap: 1180px;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  color-scheme: light;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  margin:0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,h2,h3{ font-family: var(--font-display); font-weight: 700; text-wrap: balance; margin:0; }
+p{ margin:0; }
+a{ color: inherit; }
+
+:focus-visible{
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* ── el viento corre detrás de toda la hoja ────────────── */
+
+#viento{
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.barra, main, .pie{ position: relative; z-index: 1; }
+
+/* ── utilidades de composición ─────────────────────────── */
+
+.wrap{
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.band{
+  padding-block: clamp(4.5rem, 11vh, 8rem);
+  position: relative;
+}
+/* baña la banda sin taparle el viento */
+.band.lavada{ background: var(--wash); }
+
+.eyebrow{
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--steel);
+  margin:0;
+}
+
+.prose{ max-width: 62ch; color: var(--ink-soft); }
+.prose + .prose{ margin-top: 1.1em; }
+.prose strong{ color: var(--ink); font-weight: 600; }
+
+/* ── láminas ───────────────────────────────────────────── */
+/* sin borde ni sombra: el papel de la estampa ES el de la página */
+.lamina{ display: block; width: 100%; height: auto; }
+
+/* ── barra superior ────────────────────────────────────── */
+
+.barra{
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.barra .wrap{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 56px;
+}
+.barra-marca{
+  font-family: var(--font-display);
+  font-size: .95rem;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.barra-nav{
+  display: flex;
+  gap: clamp(.9rem, 2.4vw, 1.9rem);
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.barra-nav a{ text-decoration: none; color: var(--steel); transition: color .18s; }
+.barra-nav a:hover{ color: var(--ink); }
+.barra-nav a.destacado{ color: var(--amber); }
+@media (max-width: 760px){ .barra-nav .oculta-movil{ display:none; } }
+@media (max-width: 560px){
+  .barra .wrap{ min-height: 50px; }
+  .barra-marca{ font-size: .74rem; letter-spacing: .2em; }
+  .barra-nav{ font-size: .62rem; gap: .95rem; }
+}
+
+/* ── héroe ─────────────────────────────────────────────── */
+
+.heroe{
+  position: relative;
+  min-height: min(94svh, 900px);
+  display: flex;
+  align-items: center;
+  padding-block: clamp(3rem, 8vh, 6rem);
+}
+.heroe-grid{
+  display: grid;
+  grid-template-columns: minmax(0,1.02fr) minmax(0,.98fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+@media (max-width: 880px){
+  .heroe-grid{ grid-template-columns: 1fr; }
+  /* width explícito: los márgenes auto desactivan el stretch del grid */
+  .heroe-emblema{ order: -1; width: 100%; max-width: 420px; margin-inline: auto; }
+}
+
+.marca{
+  font-family: var(--font-display);
+  font-size: clamp(3.1rem, 10vw, 7.4rem);
+  line-height: .84;
+  letter-spacing: -.015em;
+  text-transform: uppercase;
+  margin: .35em 0 0;
+}
+.marca span{ display: block; }
+.marca .errante{ margin-left: .06em; }
+
+.heroe .tagline{
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+  font-style: italic;
+  color: var(--amber);
+  margin-top: 1.1rem;
+}
+.heroe .prose{ margin-top: 1.2rem; max-width: 46ch; }
+
+.acciones{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem 1rem;
+  margin-top: 2rem;
+  align-items: center;
+}
+.boton{
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: .85rem 1.5rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  transition: background .18s, color .18s, border-color .18s;
+}
+.boton:hover{ background: var(--amber); border-color: var(--amber); color: var(--paper); }
+.boton.fantasma{
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--rule);
+}
+.boton.fantasma:hover{ border-color: var(--ink); background: transparent; color: var(--amber); }
+
+.aviso-lote{
+  margin-top: 1.8rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--steel);
+  max-width: 42ch;
+  line-height: 1.9;
+}
+.aviso-lote b{ color: var(--amber); font-weight: 400; }
+
+/* ── manifiesto ────────────────────────────────────────── */
+
+.manifiesto{ border-top: 1px solid var(--rule); }
+.manifiesto-grid{
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,.7fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+@media (max-width: 860px){ .manifiesto-grid{ grid-template-columns: 1fr; } }
+.manifiesto h2{
+  font-size: clamp(1.9rem, 4.4vw, 3rem);
+  line-height: 1.06;
+  margin: .6rem 0 1.6rem;
+  max-width: 18ch;
+}
+.retrato-pie{
+  margin-top: .6rem;
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--steel);
+  text-align: center;
+  line-height: 1.8;
+}
+
+.pilares{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: clamp(2.5rem, 6vw, 3.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+.pilar h3{ font-size: 1.5rem; margin: 0 0 .2rem; }
+.pilar .dato{
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--amber);
+  display: block;
+  margin-bottom: .7rem;
+}
+.pilar p{ color: var(--ink-soft); font-size: .97rem; }
+
+/* ── proceso ───────────────────────────────────────────── */
+
+.proceso{ border-top: 1px solid var(--rule); }
+.cabecera-seccion{ margin-bottom: clamp(2.5rem, 6vw, 4rem); }
+.cabecera-seccion h2{
+  font-size: clamp(2.1rem, 5.4vw, 3.6rem);
+  line-height: 1.02;
+  margin: .55rem 0 1.1rem;
+}
+.cabecera-seccion .prose{ max-width: 54ch; }
+
+.destacado-frio{
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+  color: var(--amber);
+  max-width: 26ch;
+  line-height: 1.25;
+  margin-top: 1.4rem;
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--amber);
+}
+
+.paso{
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: clamp(1.6rem, 5vw, 4.5rem);
+  align-items: center;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--rule);
+}
+.paso.invertido .paso-lamina{ order: -1; }
+@media (max-width: 860px){
+  .paso{ grid-template-columns: 1fr; gap: 1.8rem; }
+  .paso.invertido .paso-lamina{ order: 0; }
+}
+
+.paso-indice{
+  display: flex;
+  align-items: baseline;
+  gap: .9rem;
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+.paso-indice .numero{
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--amber);
+  font-style: italic;
+}
+.paso h3{
+  font-size: clamp(1.55rem, 3.4vw, 2.4rem);
+  line-height: 1.05;
+  margin: .7rem 0 1rem;
+}
+.paso .prose{ max-width: 46ch; }
+
+.ficha{
+  margin-top: 1.6rem;
+  display: grid;
+  gap: .5rem;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .06em;
+  font-variant-numeric: tabular-nums;
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+  max-width: 32rem;
+}
+.ficha div{ display: flex; justify-content: space-between; gap: 1.5rem; }
+.ficha .clave{
+  text-transform: uppercase;
+  color: var(--steel);
+  letter-spacing: .14em;
+  font-size: .66rem;
+}
+.ficha .valor{ color: var(--ink); text-align: right; }
+
+/* ── el trato ──────────────────────────────────────────── */
+
+.trato{ border-top: 1px solid var(--rule); }
+.trato .cabecera-seccion{ margin-bottom: clamp(2rem, 5vw, 3rem); }
+.pasos-trato{
+  list-style: none;
+  margin: 0 0 clamp(2rem, 5vw, 3rem);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+  border-top: 1px solid var(--rule);
+  padding-top: clamp(2rem, 4vw, 2.5rem);
+}
+.pasos-trato li{ display: flex; flex-direction: column; align-items: flex-start; }
+.pasos-trato .numero{
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--amber);
+  margin-bottom: .5rem;
+}
+.pasos-trato b{
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.15;
+  margin-bottom: .5rem;
+}
+.pasos-trato span:not(.numero){ color: var(--ink-soft); font-size: .97rem; }
+.pasos-trato strong{ color: var(--ink); font-weight: 600; }
+
+.nota-cata{
+  margin-top: 2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+  max-width: 62ch;
+  color: var(--ink-soft);
+  font-size: .95rem;
+}
+.nota-cata b{ color: var(--amber); font-weight: 600; }
+
+/* el enlace al formulario se apaga solo si aún no tiene URL */
+.boton.sin-destino{
+  opacity: .5;
+  pointer-events: none;
+  border-style: dashed;
+}
+
+/* ── ficha técnica del producto ────────────────────────── */
+
+.especificaciones{ border-top: 1px solid var(--rule); }
+.tabla-spec{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 0 clamp(2rem, 6vw, 4.5rem);
+}
+.tabla-spec div{
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding-block: .95rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: .76rem;
+  font-variant-numeric: tabular-nums;
+}
+.tabla-spec .clave{
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: .66rem;
+  color: var(--steel);
+}
+.tabla-spec .valor{ text-align: right; }
+.tabla-spec .destaca .valor{ color: var(--amber); }
+
+/* ── variedades ────────────────────────────────────────── */
+
+.variedades{ border-top: 1px solid var(--rule); }
+.rejilla-variedades{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 5vw, 4rem);
+  margin-top: clamp(2.5rem, 6vw, 3.5rem);
+}
+.variedad{ display: flex; flex-direction: column; }
+.variedad .lamina{ margin-bottom: 1.2rem; }
+.variedad-titulo{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--rule);
+  padding-top: .9rem;
+}
+.variedad h3{
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.08;
+  margin: 0;
+}
+.variedad .estado{
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--steel);
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.variedad .estado b{ color: var(--ink); font-weight: 400; }
+.variedad .estilo{
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  display: block;
+  margin: .5rem 0 .7rem;
+}
+.variedad .nota{ color: var(--ink-soft); font-size: .97rem; max-width: 46ch; }
+
+/* ── lo que viene ──────────────────────────────────────── */
+
+.futuro{ border-top: 1px solid var(--rule); }
+.bitacora{ list-style: none; margin: clamp(2rem, 5vw, 3rem) 0 0; padding: 0; }
+.bitacora li{
+  display: grid;
+  grid-template-columns: minmax(8.5rem, auto) minmax(0,1fr);
+  gap: .4rem clamp(1rem, 3vw, 2.5rem);
+  padding-block: 1.35rem;
+  border-top: 1px solid var(--rule);
+  align-items: baseline;
+}
+.bitacora li:last-child{ border-bottom: 1px solid var(--rule); }
+.bitacora .cuando{
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--steel);
+  font-variant-numeric: tabular-nums;
+}
+.bitacora .que b{
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.28rem;
+  display: block;
+  margin-bottom: .2rem;
+}
+.bitacora .que span{ color: var(--ink-soft); font-size: .97rem; }
+.bitacora li.proxima .cuando{ color: var(--amber); }
+@media (max-width: 620px){ .bitacora li{ grid-template-columns: 1fr; } }
+
+.pie{ border-top: 1px solid var(--rule); padding-block: 2.5rem 3.5rem; }
+.pie .wrap{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--steel);
+  line-height: 1.9;
+}
+.pie a{ color: var(--steel); text-decoration: none; }
+.pie a:hover{ color: var(--amber); }
+
+/* ── entrada al hacer scroll ───────────────────────────── */
+
+.revelar{
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.22,.61,.36,1);
+}
+.revelar.visible{ opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+  .revelar{ opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="viento" aria-hidden="true"></canvas>
+
+<header class="barra">
+  <div class="wrap">
+    <a class="barra-marca" href="#top">Viento&nbsp;Errante</a>
+    <nav class="barra-nav" aria-label="Secciones">
+      <a href="#proceso">Proceso</a>
+      <a href="#variedades" class="oculta-movil">Variedades</a>
+      <a href="#trato">Probarla</a>
+      <a class="destacado" href="https://www.instagram.com/vientoerrante.craft/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ── HÉROE ─────────────────────────────────────────── -->
+  <section class="heroe">
+    <div class="wrap">
+      <div class="heroe-grid">
+        <div>
+          <p class="eyebrow">Session mead · Punta Arenas, Magallanes</p>
+          <h1 class="marca"><span>Viento</span><span class="errante">Errante</span></h1>
+          <p class="tagline">El mead que se toma como cerveza.</p>
+          <p class="prose">
+            Hidromiel de sesión de <strong>5,2%</strong>, fermentada
+            <strong>100% en frío</strong> en el fin del mundo. La miel nunca pasa
+            de 40 °C, así que llega a la botella con su aroma floral intacto.
+            Naturalmente sin gluten.
+          </p>
+          <div class="acciones">
+            <a class="boton" href="#proceso">Ver cómo se hace</a>
+            <a class="boton fantasma" href="https://www.instagram.com/vientoerrante.craft/" target="_blank" rel="noopener">@vientoerrante.craft</a>
+          </div>
+          <p class="aviso-lote">
+            <b>Todavía no está a la venta.</b><br>
+            Mientras busco la receta definitiva, cada lote se reparte a cambio de
+            una opinión honesta. Anótate por Instagram y te toca del próximo.
+          </p>
+        </div>
+
+        <div class="heroe-emblema">
+          <!-- REEMPLAZAR: cambiar por el archivo original del logo cuando lo tengas -->
+          <img class="lamina" src="imagenes/emblema.webp" width="857" height="870"
+               alt="Grabado en xilografía: un gaucho se sujeta la boina magallánica contra el viento, de pie entre el coirón junto a su schnauzer.">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── QUÉ ES ────────────────────────────────────────── -->
+  <section class="band manifiesto">
+    <div class="wrap">
+      <div class="manifiesto-grid">
+        <div>
+          <p class="eyebrow">Qué es la hidromiel</p>
+          <h2>La bebida más vieja del mundo, hecha en el fin del mundo.</h2>
+          <p class="prose">
+            La hidromiel es agua y miel fermentadas. Es la bebida alcohólica más
+            antigua de la humanidad y la precursora directa de la cerveza: la
+            diferencia es que ahí los azúcares vienen del cereal y acá vienen de
+            la abeja. En Chile casi nadie la conoce, y en <strong>Magallanes no hay
+            ninguna otra hidromielera establecida</strong>.
+          </p>
+          <p class="prose">
+            Viento Errante nace de una tesis que se volvió taller. Cada lote se
+            anota entero en un cuaderno — lo que salió bien, lo que no y por qué —
+            porque la receta mejora cuando el cuaderno se llena. El lote piloto
+            «Punto Cero» ya está hecho y es la base de todo lo demás.
+          </p>
+          <p class="prose">
+            El nombre viene del único que manda acá abajo. Y el de la etiqueta
+            viene con su perro, porque uno no fermenta solo.
+          </p>
+        </div>
+        <figure style="margin:0;">
+          <img class="lamina revelar" src="imagenes/retrato.webp" width="967" height="966" loading="lazy"
+               alt="Medallón grabado: el gaucho sujetándose la boina contra el viento junto a su schnauzer, entre matas de coirón, con las Torres del Paine al fondo.">
+          <figcaption class="retrato-pie">El errante y su capataz</figcaption>
+        </figure>
+      </div>
+
+      <div class="pilares">
+        <div class="pilar">
+          <h3>Miel</h3>
+          <span class="dato">80–82% hidratos de carbono</span>
+          <p>El origen floral define sabor, color y aroma. Chile tiene más de 5.900 especies nativas casi inexploradas para hidromiel.</p>
+        </div>
+        <div class="pilar">
+          <h3>Agua</h3>
+          <span class="dato">~95% del volumen final</span>
+          <p>Se busca agua blanda y baja en sales: el contenido mineral incide directo en el pH durante toda la fermentación.</p>
+        </div>
+        <div class="pilar">
+          <h3>Levadura</h3>
+          <span class="dato">La cepa lo decide todo</span>
+          <p>Transforma el azúcar en alcohol y CO₂. La cepa elegida define los ésteres, la tolerancia al alcohol y el rango de temperatura.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROCESO ───────────────────────────────────────── -->
+  <section class="band proceso" id="proceso">
+    <div class="wrap">
+      <div class="cabecera-seccion">
+        <p class="eyebrow">El proceso · cuatro pasos</p>
+        <h2>100% en frío</h2>
+        <p class="prose">
+          El manual clásico de hidromiel casera manda hervir el mosto y
+          pasteurizarlo. Acá no se hace. La miel nunca entra en contacto con más
+          de 40 °C, y esa es la decisión que separa esta botella del resto.
+        </p>
+        <p class="destacado-frio">Sobre los 40 °C se pierden justo los aromas que fuimos a buscar.</p>
+      </div>
+
+      <article class="paso revelar">
+        <div>
+          <p class="paso-indice"><span class="numero">I</span> El origen</p>
+          <h3>La miel</h3>
+          <p class="prose">
+            Todo lo que va a tener la botella entra acá. Miel cruda de flora
+            nativa del sur, sin pasteurizar y sin filtrar en caliente. Es más
+            difícil de trabajar que una miel industrial, pero es la única manera
+            de que el aroma de la flor llegue entero hasta el final.
+          </p>
+          <div class="ficha">
+            <div><span class="clave">Origen</span><span class="valor">Flora nativa del sur de Chile</span></div>
+            <div><span class="clave">Tratamiento</span><span class="valor">Cruda, sin pasteurizar</span></div>
+          </div>
+        </div>
+        <div class="paso-lamina">
+          <img class="lamina" src="imagenes/paso-miel.webp" width="1004" height="725" loading="lazy"
+               alt="Grabado: un apicultor con boina levanta un cuadro de panal de una colmena, con abejas alrededor y la estepa al fondo.">
+        </div>
+      </article>
+
+      <article class="paso invertido revelar">
+        <div>
+          <p class="paso-indice"><span class="numero">II</span> La mezcla</p>
+          <h3>El mosto en frío</h3>
+          <p class="prose">
+            Acá está la decisión que define la marca: el mosto <strong>no se hierve
+            nunca</strong>. Sobre los 40 °C se destruyen los terpenos florales y las
+            enzimas propias de la miel — justo lo que se fue a buscar a la
+            colmena. Así que se disuelve en frío, mecánicamente, y punto.
+          </p>
+          <div class="ficha">
+            <div><span class="clave">Temperatura</span><span class="valor">Nunca sobre 40 °C</span></div>
+            <div><span class="clave">Cocción</span><span class="valor">Ninguna</span></div>
+            <div><span class="clave">Pasteurización</span><span class="valor">Ninguna</span></div>
+          </div>
+        </div>
+        <div class="paso-lamina">
+          <img class="lamina" src="imagenes/paso-mosto.webp" width="1009" height="743" loading="lazy"
+               alt="Grabado: dos manos revuelven con una paleta de madera un recipiente frío, con escarcha en la mesa y la estepa ventosa por la ventana.">
+        </div>
+      </article>
+
+      <article class="paso revelar">
+        <div>
+          <p class="paso-indice"><span class="numero">III</span> El trabajo</p>
+          <h3>La fermentación</h3>
+          <p class="prose">
+            Entra la levadura y empieza a comer azúcar. Temperatura estable y
+            baja durante semanas, no días: si se acalora aparecen sabores que
+            después no hay cómo sacar. Se fermenta hasta seco, sin azúcar
+            residual — por eso no empalaga.
+          </p>
+          <div class="ficha">
+            <div><span class="clave">Temperatura</span><span class="valor">Estable y baja</span></div>
+            <div><span class="clave">Duración</span><span class="valor">Semanas, no días</span></div>
+            <div><span class="clave">Resultado</span><span class="valor">Seco, sin azúcar residual</span></div>
+          </div>
+        </div>
+        <div class="paso-lamina">
+          <img class="lamina" src="imagenes/paso-fermentacion.webp" width="745" height="842" loading="lazy"
+               alt="Grabado: una damajuana de vidrio fermentando sobre una mesa de madera, con airlock burbujeando y el schnauzer dormido debajo.">
+        </div>
+      </article>
+
+      <article class="paso invertido revelar">
+        <div>
+          <p class="paso-indice"><span class="numero">IV</span> El frío y la espera</p>
+          <h3>Guarda y carbonatación</h3>
+          <p class="prose">
+            Acá el clima de Punta Arenas hace de equipo: el frío magallánico
+            precipita la levadura al fondo y el líquido queda pálido, brillante y
+            transparente sin filtrar nada. La burbuja se genera después dentro de
+            la botella, sola, sin gas añadido — de ahí la carbonatación fina y ese
+            «tttsss» corto al destapar.
+          </p>
+          <p class="prose">
+            Y después hay que esperar. Es el paso que no se puede apurar: un lote
+            que a las pocas semanas parecía áspero, a los dos meses ya es otra
+            cosa.
+          </p>
+          <div class="ficha">
+            <div><span class="clave">Clarificado</span><span class="valor">Natural, sin filtrar</span></div>
+            <div><span class="clave">Carbonatación</span><span class="valor">Natural, dentro de la botella</span></div>
+            <div><span class="clave">Guarda</span><span class="valor">~2 meses en frío austral</span></div>
+          </div>
+        </div>
+        <div class="paso-lamina">
+          <img class="lamina" src="imagenes/paso-guarda.webp" width="1042" height="759" loading="lazy"
+               alt="Grabado: una damajuana con airlock y líquido ámbar sobre un cajón, en plena pampa magallánica, con las Torres del Paine en el horizonte.">
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── FICHA TÉCNICA ─────────────────────────────────── -->
+  <section class="band lavada especificaciones" id="ficha">
+    <div class="wrap">
+      <div class="cabecera-seccion">
+        <p class="eyebrow">Lote «Punto Cero»</p>
+        <h2>Ficha técnica</h2>
+      </div>
+      <div class="tabla-spec">
+        <div><span class="clave">Estilo</span><span class="valor">Session Mead</span></div>
+        <div class="destaca"><span class="clave">Graduación</span><span class="valor">5,2% – 5,5% alc. vol.</span></div>
+        <div><span class="clave">Formato</span><span class="valor">Botella 330 cc</span></div>
+        <div class="destaca"><span class="clave">Proceso</span><span class="valor">100% en frío, sin pasteurizar</span></div>
+        <div><span class="clave">Carbonatación</span><span class="valor">Natural, en botella</span></div>
+        <div><span class="clave">Maduración</span><span class="valor">~2 meses en botella</span></div>
+        <div class="destaca"><span class="clave">Gluten</span><span class="valor">Naturalmente libre</span></div>
+        <div><span class="clave">Origen</span><span class="valor">Punta Arenas, Magallanes</span></div>
+      </div>
+      <p class="prose" style="margin-top:2rem;">
+        Perfil sensorial: claridad pálida y brillante, carbonatación fina, cuerpo
+        ligero y seco, sin amargores indeseados, con las notas florales de la miel
+        apareciendo en el retrogusto.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── VARIEDADES ────────────────────────────────────── -->
+  <section class="band variedades" id="variedades">
+    <div class="wrap">
+      <div class="cabecera-seccion" style="margin-bottom:0;">
+        <p class="eyebrow">Una base, cinco caminos</p>
+        <h2>Las variedades</h2>
+        <p class="prose">
+          Todas parten del mismo session mead en frío y solo cambian en la fase
+          secundaria. Así crece un catálogo artesanal sin arriesgar la
+          consistencia del lote madre. Ninguna está a la venta todavía.
+        </p>
+      </div>
+
+      <div class="rejilla-variedades">
+        <article class="variedad revelar">
+          <img class="lamina" src="imagenes/var-puntocero.webp" width="1100" height="785" loading="lazy"
+               alt="Grabado: una botella de tapa corona y una copa servida sobre un cajón de madera, en medio del coirón con el cielo de viento detrás.">
+          <div class="variedad-titulo">
+            <h3>Punto Cero</h3>
+            <span class="estado">En desarrollo</span>
+          </div>
+          <span class="estilo">Session mead · la receta base</span>
+          <p class="nota">
+            El producto insignia, sin nada que lo tape. Pálido y brillante, seco,
+            de burbuja fina y final corto. Es el que dice si la miel era buena.
+          </p>
+        </article>
+
+        <article class="variedad revelar">
+          <img class="lamina" src="imagenes/var-calafate.webp" width="1040" height="735" loading="lazy"
+               alt="Grabado: el gaucho en cuclillas recolectando calafate de un arbusto espinoso, con su schnauzer al lado y el coirón alrededor.">
+          <div class="variedad-titulo">
+            <h3>Sangre de la Patagonia</h3>
+            <span class="estado">Próximamente</span>
+          </div>
+          <span class="estilo">Melomel de guarda · calafate</span>
+          <p class="nota">
+            Calafate magallánico sobre la base ya fermentada: taninos profundos,
+            color violeta intenso y guarda más larga que el session. La variedad
+            con más potencial de bandera regional.
+          </p>
+        </article>
+
+        <article class="variedad revelar">
+          <img class="lamina" src="imagenes/var-frutos.webp" width="1022" height="759" loading="lazy"
+               alt="Grabado: el gaucho recolectando frambuesas mientras su schnauzer trota orgulloso con una rama de paramela en la boca.">
+          <div class="variedad-titulo">
+            <h3>Cosecha Austral</h3>
+            <span class="estado">Próximamente</span>
+          </div>
+          <span class="estilo">Melomel de sesión · fruta y botánico patagónico</span>
+          <p class="nota">
+            Fruta roja de parcela propia para la acidez, y paramela silvestre de
+            la estepa para el remate cítrico y mentolado. Huerta y estepa en la
+            misma botella — el capataz colabora con la recolección.
+          </p>
+        </article>
+
+        <article class="variedad revelar">
+          <img class="lamina" src="imagenes/var-mate.webp" width="1030" height="748" loading="lazy"
+               alt="Grabado: el gaucho sentado en un cerco tomando mate, con su schnauzer echado a los pies entre matas de coirón.">
+          <div class="variedad-titulo">
+            <h3>Hard Mate</h3>
+            <span class="estado">Próximamente</span>
+          </div>
+          <span class="estilo">Metheglin · yerba mate</span>
+          <p class="nota">
+            Lo más raro de las cuatro primeras y lo más nuestro. Aporta cuerpo
+            tánico y un amargor que equilibra, sin romper en ningún momento la
+            regla del frío.
+          </p>
+        </article>
+
+        <article class="variedad revelar">
+          <img class="lamina" src="imagenes/var-loquevenga.webp" width="1100" height="813" loading="lazy"
+               alt="Grabado: el schnauzer solo en un bosque de lengas, olfateando entre las raíces, con barba de viejo colgando de las ramas y digüeñes anaranjados creciendo en la corteza.">
+          <div class="variedad-titulo">
+            <h3>Lo que Venga</h3>
+            <span class="estado">Próximamente</span>
+          </div>
+          <span class="estilo">Sin receta todavía · lo que dé el bosque</span>
+          <p class="nota">
+            No tiene fórmula porque todavía no sabemos qué va a encontrar. El
+            bosque de lengas guarda cosas que casi nadie ha fermentado nunca: el
+            digüeñe que brota en las ramas después de la lluvia, la barba de viejo
+            que cuelga y huele a humedad limpia, frutos que aparecen tres semanas
+            al año y desaparecen. Cada temporada el capataz sale a olfatear el
+            monte y algo trae. De ahí va a salir la próxima.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LO QUE VIENE ──────────────────────────────────── -->
+  <section class="band lavada futuro" id="futuro">
+    <div class="wrap">
+      <div class="cabecera-seccion" style="margin-bottom:0;">
+        <p class="eyebrow">Bitácora</p>
+        <h2>Lo que viene</h2>
+        <p class="prose">
+          En orden, y sin apurar ninguna etapa antes de tiempo.
+        </p>
+      </div>
+
+      <ol class="bitacora">
+        <li class="proxima">
+          <span class="cuando">Ahora · 0 a 1 año</span>
+          <span class="que">
+            <b>Encontrar el sabor</b>
+            <span>Es la etapa en la que estamos y la más importante de todas: probar, equivocarse y volver a probar. Cada lote se ajusta con lo que dice la gente que lo tomó — más seco, menos gas, más aroma. Hasta que una receta se gane el derecho a llevar etiqueta, nada se vende.</span>
+          </span>
+        </li>
+        <li>
+          <span class="cuando">1 a 2 años</span>
+          <span class="que">
+            <b>Formalizar y salir a la venta</b>
+            <span>Con la receta firme, los permisos para poder vender legalmente y una etiqueta como corresponde. Primero a quien pase por Punta Arenas y Puerto Natales.</span>
+          </span>
+        </li>
+        <li>
+          <span class="cuando">2 a 3 años</span>
+          <span class="que">
+            <b>Cultivo propio en la parcela</b>
+            <span>Calafate y paramela plantados acá mismo, para que la materia prima deje de comprarse. Cultivado, cosechado y fermentado en el mismo lugar.</span>
+          </span>
+        </li>
+        <li>
+          <span class="cuando">Más adelante</span>
+          <span class="que">
+            <b>Planta propia</b>
+            <span>Solo si la demanda la pide. Levantar fierros antes de tiempo es la forma más rápida de matar un proyecto chico.</span>
+          </span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── EL TRATO ──────────────────────────────────────── -->
+  <section class="band trato" id="trato">
+    <div class="wrap">
+      <div class="cabecera-seccion">
+        <p class="eyebrow">Cata abierta</p>
+        <h2>Se buscan paladares honestos</h2>
+        <p class="prose">
+          Mientras busco la receta definitiva, <strong>ningún lote se vende: se
+          reparte</strong>. No es generosidad — es la única forma de saber si esto va
+          bien encaminado. A cambio pido una sola cosa: que me digas la verdad de
+          lo que tomaste, sobre todo si estuvo mala.
+        </p>
+        <p class="prose">
+          Cada respuesta se anota y cambia el lote siguiente. Así se llegó de la
+          primera prueba impresentable al «Punto Cero» de hoy, y así va a seguir.
+        </p>
+      </div>
+
+      <ol class="pasos-trato">
+        <li>
+          <span class="numero">1</span>
+          <b>Anótate por Instagram</b>
+          <span>Escríbeme y te pongo en la lista. Los lotes son chicos, así que se
+          reparten por orden de llegada y por tanda.</span>
+        </li>
+        <li>
+          <span class="numero">2</span>
+          <b>Tómatela sin apuro</b>
+          <span>Fría pero no helada, ojalá en copa de vino blanco. Si está muy
+          fría, la miel se esconde.</span>
+        </li>
+        <li>
+          <span class="numero">3</span>
+          <b>Llena la ficha de cata</b>
+          <span>Dos minutos. <strong>Es anónima de verdad</strong>: no se pide correo
+          ni queda registro de quién respondió. Por eso puedes ser brutal.</span>
+        </li>
+      </ol>
+
+      <div class="acciones">
+        <a class="boton" href="https://www.instagram.com/vientoerrante.craft/" target="_blank" rel="noopener">Anotarme por Instagram</a>
+        <a class="boton fantasma" id="ficha-cata" href="https://docs.google.com/forms/d/e/1FAIpQLSdllYnEtrVpswejWbDg9nSUwzTh1I5wqvToeSJLnt10IUYIPw/viewform" target="_blank" rel="noopener">Llenar la ficha de cata</a>
+      </div>
+
+      <p class="nota-cata">
+        <b>¿Catas con oficio?</b> La ficha tiene una segunda parte opcional con
+        preguntas técnicas — aspecto, aroma, boca, defectos y puntaje — para
+        sommeliers, cerveceros, enólogos y homebrewers. Aparece solo si dices que
+        sí, y es la que más sirve.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <span>Viento Errante · Session mead artesanal · Punta Arenas, Magallanes</span>
+    <span><a href="https://www.instagram.com/vientoerrante.craft/" target="_blank" rel="noopener">@vientoerrante.craft</a></span>
+    <span>5,2% alc. vol. · Bebe con moderación · Prohibida su venta a menores de 18 años</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ── el viento: las mismas líneas talladas del cielo de las estampas,
+        corriendo detrás de toda la hoja ── */
+  var lienzo = document.getElementById('viento');
+  if (lienzo && lienzo.getContext) {
+    var ctx = lienzo.getContext('2d');
+    var lineas = [];
+    var ancho = 0, alto = 0, fase = 0, animando = false;
+
+    function tinta() {
+      return getComputedStyle(document.documentElement)
+        .getPropertyValue('--wind').trim() || 'rgba(20,24,26,.20)';
+    }
+
+    function medir() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      ancho = Math.max(1, window.innerWidth);
+      alto = Math.max(1, window.innerHeight);
+      lienzo.width = ancho * dpr;
+      lienzo.height = alto * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      var n = Math.max(18, Math.round(alto / 17));
+      lineas = [];
+      for (var i = 0; i < n; i++) {
+        var t = i / (n - 1);
+        lineas.push({
+          y: t * alto,
+          a1: 5 + Math.sin(i * 1.7) * 4 + t * 7,
+          k1: 0.004 + (i % 5) * 0.0007,
+          f1: i * 0.55,
+          a2: 2.5 + ((i * 7) % 5),
+          k2: 0.011 + (i % 3) * 0.002,
+          f2: i * 1.3,
+          v: 0.55 + ((i % 4) * 0.18)
+        });
+      }
+    }
+
+    function pintar() {
+      ctx.clearRect(0, 0, ancho, alto);
+      ctx.strokeStyle = tinta();
+      ctx.lineWidth = 1.15;
+      ctx.lineCap = 'round';
+      var paso = Math.max(6, ancho / 90);
+      for (var i = 0; i < lineas.length; i++) {
+        var L = lineas[i];
+        ctx.beginPath();
+        for (var x = -20; x <= ancho + 20; x += paso) {
+          var y = L.y
+            + Math.sin(x * L.k1 + L.f1 + fase * L.v) * L.a1
+            + Math.sin(x * L.k2 + L.f2 - fase * L.v * 0.7) * L.a2;
+          if (x === -20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+    }
+
+    function cuadro() {
+      if (!animando) return;
+      fase += 0.006;
+      pintar();
+      requestAnimationFrame(cuadro);
+    }
+
+    function arrancar() {
+      if (quieto.matches) { animando = false; pintar(); return; }
+      if (animando) return;
+      animando = true;
+      requestAnimationFrame(cuadro);
+    }
+
+    medir();
+    pintar();
+    arrancar();
+
+    var temporizador;
+    window.addEventListener('resize', function () {
+      clearTimeout(temporizador);
+      temporizador = setTimeout(function () { medir(); pintar(); }, 150);
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { animando = false; } else { arrancar(); }
+    });
+
+    if (quieto.addEventListener) {
+      quieto.addEventListener('change', function () {
+        animando = false;
+        if (!quieto.matches) arrancar(); else pintar();
+      });
+    }
+  }
+
+  /* ── el botón del formulario se apaga mientras no tenga URL ── */
+  var ficha = document.getElementById('ficha-cata');
+  if (ficha && ficha.getAttribute('href').indexOf('PEGAR_AQUI') === 0) {
+    ficha.classList.add('sin-destino');
+    ficha.setAttribute('aria-disabled', 'true');
+    ficha.removeAttribute('href');
+    ficha.textContent = 'Ficha de cata · próximamente';
+  }
+
+  /* ── entrada progresiva de láminas y fichas ── */
+  var revelables = document.querySelectorAll('.revelar');
+  if (!('IntersectionObserver' in window) || quieto.matches) {
+    revelables.forEach(function (el) { el.classList.add('visible'); });
+  } else {
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    revelables.forEach(function (el) { obs.observe(el); });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Los PNG a resolución completa pesan ~40 MB y son material de trabajo
+# regenerable, no assets del sitio. Guárdalos aparte (disco, Drive), no en git.
+imagenes/originales/
+
+# Copia con las imágenes incrustadas en base64, solo para publicar como Artifact.
+artefacto.html

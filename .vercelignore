@@ -1,0 +1,12 @@
+# Nada de esto tiene que llegar al sitio publicado.
+
+# Los PNG originales pesan ~40 MB y son material de trabajo,
+# no assets del sitio: la página usa los .webp de imagenes/.
+imagenes/originales/
+
+# La copia con las imágenes incrustadas en base64, solo para el Artifact.
+artefacto.html
+
+# Documentación interna y el script del formulario.
+LEEME.md
+formulario/
