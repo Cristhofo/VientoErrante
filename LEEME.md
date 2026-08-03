@@ -18,6 +18,23 @@ Cada grabado lleva **una sola tinta de color**, y solo sobre la materia prima: �
 
 El script que procesa las estampas separa color de gris usando **croma absoluto** (`max(R,G,B) − min(R,G,B)`), no saturación HSV: en los píxeles casi negros una diferencia de dos niveles entre canales ya da saturación alta, así que la tinta negra se habría teñido entera.
 
+## La película
+
+`video/viento-errante.mp4` — 27 segundos, sin sonido, 4 MB. Son seis planos de 5 s animados desde las mismas estampas y encadenados con fundidos de 0,6 s.
+
+Está montada sobre un lienzo de 1280×956 con las barras del **color del papel**, porque los planos salieron con proporciones distintas (el modelo respeta la de la imagen de inicio, no la que se le pide). Contra el fondo de la página esas barras no se ven.
+
+En la página:
+
+- `preload="none"` — los 4 MB **no se descargan** hasta que la sección entra en pantalla. Quien no baje del héroe no paga ese peso.
+- Arranca sola, en bucle y sin sonido, con `IntersectionObserver` y un respaldo por scroll para navegadores donde el observer no dispara.
+- Con `prefers-reduced-motion` no arranca: aparecen los controles y decide la persona.
+- Un clic la pausa y la reanuda.
+
+Fuera del repositorio (ver `.gitignore`): `video/planos/` con los seis clips sueltos, y `video/viento-errante-master.mp4`, el máster sin comprimir de 18 MB. Ese máster es el que sirve para reencuadrar a 1:1 o 9:16 si quieres subirla a Instagram.
+
+**El Artifact de Claude no lleva la película** — ese formato incrusta todo en un solo archivo y no puede cargar recursos externos. La versión con video es la de Vercel.
+
 ## Sin marcos ni márgenes
 
 Las láminas van recortadas al dibujo: se les quitó el margen de papel y, en las tres que lo traían, la línea de marco impresa. El dibujo llega al borde del archivo, así que en la página no se ve dónde empieza ni termina la imagen.
