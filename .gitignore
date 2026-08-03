@@ -2,5 +2,10 @@
 # regenerable, no assets del sitio. Guárdalos aparte (disco, Drive), no en git.
 imagenes/originales/
 
+# Los seis planos de video sin montar (109 MB) y el máster sin comprimir (18 MB).
+# Al repositorio solo va la versión web de la película.
+video/planos/
+video/viento-errante-master.mp4
+
 # Copia con las imágenes incrustadas en base64, solo para publicar como Artifact.
 artefacto.html

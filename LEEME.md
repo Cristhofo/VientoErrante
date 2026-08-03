@@ -57,7 +57,27 @@ vercel --prod
 
 La primera vez abre el navegador para que inicies sesión, pregunta si es un proyecto nuevo y detecta solo que es un sitio estático — se acepta todo por defecto.
 
-Opción B, por GitHub: subes esta carpeta a un repositorio y en vercel.com eliges *Add New → Project → Import*. Framework Preset: **Other**. Sin build command ni output directory. Queda con despliegue automático en cada push.
+Opción B, por GitHub — **ya está hecho hasta acá**: el código está en
+[github.com/Cristhofo/VientoErrante](https://github.com/Cristhofo/VientoErrante), rama `main`, repositorio público.
+
+Solo falta importarlo en Vercel, y eso tiene que hacerlo una persona porque implica autorizar la app de Vercel en la cuenta de GitHub:
+
+1. [vercel.com/new](https://vercel.com/new) → *Import Git Repository*.
+2. Si es la primera vez, *Adjust GitHub App Permissions* y le das acceso a `VientoErrante`.
+3. **Framework Preset: Other.** Sin build command, sin install command, sin output directory. Es HTML plano, no hay nada que compilar.
+4. *Deploy*.
+
+Desde ahí, cada `git push` a `main` republica solo.
+
+El `.gitignore` deja fuera `imagenes/originales/` (~40 MB de PNG regenerables) y `artefacto.html`. Guarda los originales aparte, en disco o Drive.
+
+### Para actualizar el sitio después
+
+```bash
+git add -A && git commit -m "lo que cambiaste" && git push
+```
+
+Y si además quieres refrescar el Artifact de Claude, hay que regenerar `artefacto.html` desde `index.html` (ver el script de construcción).
 
 ### Verla en local
 

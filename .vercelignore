@@ -4,6 +4,11 @@
 # no assets del sitio: la página usa los .webp de imagenes/.
 imagenes/originales/
 
+# Los seis planos sueltos (109 MB) y el máster sin comprimir (18 MB).
+# La página solo sirve video/viento-errante.mp4 y video/portada.jpg.
+video/planos/
+video/viento-errante-master.mp4
+
 # La copia con las imágenes incrustadas en base64, solo para el Artifact.
 artefacto.html
 

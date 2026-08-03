@@ -235,6 +235,28 @@ a{ color: inherit; }
 }
 .aviso-lote b{ color: var(--amber); font-weight: 400; }
 
+/* ── la película ───────────────────────────────────────── */
+
+.pelicula{ border-top: 1px solid var(--rule); }
+.marco-pelicula{ margin: clamp(2rem, 5vw, 3rem) 0 0; }
+/* el video lleva barras del color del papel, así que se funde igual
+   que las estampas: no necesita marco ni sombra */
+.marco-pelicula video{
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+}
+.pie-pelicula{
+  margin-top: .9rem;
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--steel);
+  line-height: 1.8;
+}
+
 /* ── manifiesto ────────────────────────────────────────── */
 
 .manifiesto{ border-top: 1px solid var(--rule); }
@@ -605,6 +627,29 @@ a{ color: inherit; }
                alt="Grabado en xilografía: un gaucho se sujeta la boina magallánica contra el viento, de pie entre el coirón junto a su schnauzer.">
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ── LA PELÍCULA ───────────────────────────────────── -->
+  <section class="band pelicula" id="pelicula">
+    <div class="wrap">
+      <p class="eyebrow">Un año en la estepa</p>
+      <h2>Veintisiete segundos</h2>
+      <p class="prose">
+        El gaucho sale de la cabaña y cruza las cuatro estaciones recogiendo lo
+        que da la Patagonia: frambuesa en otoño, mate en la nieve, paramela en
+        primavera, calafate en verano. Todo eso termina en la botella. El
+        capataz, como siempre, va adelante.
+      </p>
+      <figure class="marco-pelicula">
+        <video src="video/viento-errante.mp4" poster="video/portada.jpg"
+               width="860" height="642"
+               muted loop playsinline preload="none"
+               aria-label="Película de 27 segundos: el gaucho y su schnauzer recorren las cuatro estaciones de la estepa patagónica recolectando frambuesa, paramela y calafate, y terminan en la botella. Sin sonido."></video>
+        <figcaption class="pie-pelicula">
+          27 segundos · sin sonido · los mismos grabados de esta página, en movimiento
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -1091,6 +1136,50 @@ a{ color: inherit; }
         animando = false;
         if (!quieto.matches) arrancar(); else pintar();
       });
+    }
+  }
+
+  /* ── la película ──
+     preload="none" en el HTML: los 4 MB no se descargan hasta que hace falta.
+     Solo se reproduce sola cuando entra en pantalla; si la persona pidió
+     menos movimiento, no arranca nada y se le dan los controles. ── */
+  var peli = document.querySelector('.marco-pelicula video');
+  if (peli) {
+    peli.addEventListener('click', function () {
+      if (peli.paused) { peli.play(); } else { peli.pause(); }
+    });
+    if (quieto.matches) {
+      peli.setAttribute('controls', '');
+    } else {
+      var arrancada = false;
+      var arrancar = function () {
+        if (arrancada) return;
+        arrancada = true;
+        window.removeEventListener('scroll', porScroll);
+        var intento = peli.play();
+        /* si el navegador rechaza la reproducción automática,
+           que al menos quede el control para verla a mano */
+        if (intento && intento.catch) {
+          intento.catch(function () { peli.setAttribute('controls', ''); });
+        }
+      };
+      var enVista = function () {
+        var r = peli.getBoundingClientRect();
+        return r.top < window.innerHeight * 0.75 && r.bottom > 0;
+      };
+      var porScroll = function () { if (enVista()) arrancar(); };
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entradas, obs) {
+          entradas.forEach(function (e) {
+            if (e.isIntersecting) { obs.unobserve(e.target); arrancar(); }
+          });
+        }, { threshold: 0.25 }).observe(peli);
+      }
+      /* respaldo: hay navegadores y modos de ahorro donde el observer
+         no llega a dispararse. Con esto la película arranca igual. */
+      window.addEventListener('scroll', porScroll, { passive: true });
+      porScroll();
     }
   }
 
