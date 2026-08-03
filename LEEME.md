@@ -31,7 +31,15 @@ En la página:
 - Con `prefers-reduced-motion` no arranca: aparecen los controles y decide la persona.
 - Un clic la pausa y la reanuda.
 
-Fuera del repositorio (ver `.gitignore`): `video/planos/` con los seis clips sueltos, y `video/viento-errante-master.mp4`, el máster sin comprimir de 18 MB. Ese máster es el que sirve para reencuadrar a 1:1 o 9:16 si quieres subirla a Instagram.
+### La versión para Reels
+
+`video/viento-errante-reel.mp4` — 1080×1920, 20 MB, para Instagram. Es la misma película montada sobre un pliego vertical: el rótulo apilado arriba con la bajada y el filete, la película al centro y abajo la cuenta en ámbar. Usa Bodoni MT y Consolas, las mismas tipografías de la página.
+
+No se sube al sitio (está en `.vercelignore`): es solo para publicar en Instagram. Se regenera con `fondo_reel.py` + un `overlay` de ffmpeg.
+
+**No lleva música a propósito** — conviene ponerla dentro de Instagram, con su propio catálogo: está licenciado para la plataforma y usar audio de tendencia ayuda al alcance, cosa que un audio incrustado no hace.
+
+Fuera del repositorio (ver `.gitignore`): `video/planos/` con los seis clips sueltos, y `video/viento-errante-master.mp4`, el máster sin comprimir de 18 MB. Ese máster es el que sirve para reencuadrar a otros formatos.
 
 **El Artifact de Claude no lleva la película** — ese formato incrusta todo en un solo archivo y no puede cargar recursos externos. La versión con video es la de Vercel.
 
@@ -117,6 +125,21 @@ Se sacó todo lo que permitiría reproducir la receta:
 Lo que sí queda son los argumentos de venta, que no son reproducibles: 100% en frío, nunca sobre 40 °C, sin pasteurizar, fermentado hasta seco, carbonatación natural en botella, ~2 meses de guarda, 5,2–5,5%, 330 cc, sin gluten y el origen.
 
 **Si vuelves a tocar el texto, mantén ese criterio.** Es fácil que se cuele un dato de la bitácora sin darse cuenta.
+
+## La lista de espera
+
+Son **dos cosas distintas** y conviene no confundirlas:
+
+- **La lista permanente** (`crearListaDeEspera`) — siempre abierta, es la que va en la página. Es el activo: alguien llega un martes cualquiera, se anota y queda. Sin ella, cada aviso de Instagram empieza de cero.
+- **Los cupos por lote** (`abrirCuposDeLote`) — un formulario nuevo por cada lote, con su propia planilla. Le avisas a la lista, ellos confirman ahí, y cuando se llenan corres `cerrarCupos`.
+
+Todo está en `formulario/crear-lista-de-espera.gs`, con instrucciones adentro. Se corre igual que el otro: script.google.com → Nuevo proyecto → pegar → Ejecutar.
+
+Cuando tengas la URL de la lista permanente, pégala en `index.html` reemplazando `PEGAR_AQUI_LA_URL_DE_LA_LISTA`. Mientras no esté, el botón se apaga solo y dice «próximamente».
+
+### Cuando abras cupos de un lote
+
+En `index.html`, dentro de la sección `#trato`, hay un bloque comentado `CUPOS ABIERTOS`. Lo descomentas, le pegas la URL que te dio `abrirCuposDeLote()`, ajustas el nombre del lote y las botellas, y `git push`. Cuando se llenen, lo vuelves a comentar y corres `cerrarCupos()`.
 
 ## La ficha de cata
 

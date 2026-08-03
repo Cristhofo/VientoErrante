@@ -420,7 +420,21 @@ a{ color: inherit; }
 }
 .nota-cata b{ color: var(--amber); font-weight: 600; }
 
-/* el enlace al formulario se apaga solo si aún no tiene URL */
+.aviso-cupos{
+  margin-bottom: clamp(2rem, 4vw, 2.5rem);
+  padding: 1rem 1.3rem;
+  border: 1px solid var(--amber);
+  max-width: 62ch;
+  font-family: var(--font-mono);
+  font-size: .74rem;
+  letter-spacing: .06em;
+  line-height: 1.9;
+  color: var(--ink);
+}
+.aviso-cupos b{ color: var(--amber); font-weight: 400; text-transform: uppercase; letter-spacing: .13em; }
+.aviso-cupos a{ color: var(--amber); }
+
+/* los enlaces a formularios se apagan solos si aún no tienen URL */
 .boton.sin-destino{
   opacity: .5;
   pointer-events: none;
@@ -982,30 +996,42 @@ a{ color: inherit; }
         </p>
       </div>
 
+      <!-- CUPOS ABIERTOS · descomenta este bloque cuando corras abrirCuposDeLote()
+           y pega la URL que te entrega. Vuelve a comentarlo al cerrarlos.
+      <p class="aviso-cupos">
+        <b>Cupos abiertos ahora:</b> Lote 7 «Punto Cero», 20 botellas.
+        Se cierra el domingo. <a href="URL_DEL_FORMULARIO_DE_CUPOS" target="_blank" rel="noopener">Pedir la mía</a>
+      </p>
+      -->
+
       <ol class="pasos-trato">
         <li>
           <span class="numero">1</span>
-          <b>Anótate por Instagram</b>
-          <span>Escríbeme y te pongo en la lista. Los lotes son chicos, así que se
-          reparten por orden de llegada y por tanda.</span>
+          <b>Entra a la lista de espera</b>
+          <span>Está <strong>siempre abierta</strong>, no hay que esperar a que
+          anuncie nada ni pedir por mensaje. Te anotas una vez y quedas.</span>
         </li>
         <li>
           <span class="numero">2</span>
-          <b>Tómatela sin apuro</b>
-          <span>Fría pero no helada, ojalá en copa de vino blanco. Si está muy
-          fría, la miel se esconde.</span>
+          <b>Te aviso cuando salga un lote</b>
+          <span>Son chicos — entre veinte y cuarenta botellas — así que van por
+          orden de llegada y por tanda. Si no alcanzas, quedas primero en la
+          siguiente.</span>
         </li>
         <li>
           <span class="numero">3</span>
-          <b>Llena la ficha de cata</b>
-          <span>Dos minutos. <strong>Es anónima de verdad</strong>: no se pide correo
-          ni queda registro de quién respondió. Por eso puedes ser brutal.</span>
+          <b>Tómatela y cuéntame</b>
+          <span>Fría pero no helada, ojalá en copa de vino blanco. Después, la
+          ficha de cata: dos minutos y <strong>es anónima de verdad</strong>, así
+          que puedes ser brutal.</span>
         </li>
       </ol>
 
       <div class="acciones">
-        <a class="boton" href="https://www.instagram.com/vientoerrante.craft/" target="_blank" rel="noopener">Anotarme por Instagram</a>
+        <!-- REEMPLAZAR: pegar acá la URL que entrega formulario/crear-lista-de-espera.gs -->
+        <a class="boton" id="lista-espera" href="PEGAR_AQUI_LA_URL_DE_LA_LISTA" target="_blank" rel="noopener">Entrar a la lista de espera</a>
         <a class="boton fantasma" id="ficha-cata" href="https://docs.google.com/forms/d/e/1FAIpQLSdllYnEtrVpswejWbDg9nSUwzTh1I5wqvToeSJLnt10IUYIPw/viewform" target="_blank" rel="noopener">Llenar la ficha de cata</a>
+        <a class="boton fantasma" href="https://www.instagram.com/vientoerrante.craft/" target="_blank" rel="noopener">@vientoerrante.craft</a>
       </div>
 
       <p class="nota-cata">
@@ -1170,14 +1196,18 @@ a{ color: inherit; }
     }
   }
 
-  /* ── el botón del formulario se apaga mientras no tenga URL ── */
-  var ficha = document.getElementById('ficha-cata');
-  if (ficha && ficha.getAttribute('href').indexOf('PEGAR_AQUI') === 0) {
-    ficha.classList.add('sin-destino');
-    ficha.setAttribute('aria-disabled', 'true');
-    ficha.removeAttribute('href');
-    ficha.textContent = 'Ficha de cata · próximamente';
-  }
+  /* ── los botones de formulario se apagan mientras no tengan URL,
+        para que nunca quede uno roto en vivo ── */
+  [['ficha-cata', 'Ficha de cata · próximamente'],
+   ['lista-espera', 'Lista de espera · próximamente']
+  ].forEach(function (par) {
+    var a = document.getElementById(par[0]);
+    if (!a || a.getAttribute('href').indexOf('PEGAR_AQUI') !== 0) return;
+    a.classList.add('sin-destino');
+    a.setAttribute('aria-disabled', 'true');
+    a.removeAttribute('href');
+    a.textContent = par[1];
+  });
 
   /* ── entrada progresiva de láminas y fichas ── */
   var revelables = document.querySelectorAll('.revelar');
