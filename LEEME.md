@@ -135,7 +135,13 @@ Son **dos cosas distintas** y conviene no confundirlas:
 
 Todo está en `formulario/crear-lista-de-espera.gs`, con instrucciones adentro. Se corre igual que el otro: script.google.com → Nuevo proyecto → pegar → Ejecutar.
 
-Cuando tengas la URL de la lista permanente, pégala en `index.html` reemplazando `PEGAR_AQUI_LA_URL_DE_LA_LISTA`. Mientras no esté, el botón se apaga solo y dice «próximamente».
+La lista permanente **ya está creada y conectada**:
+
+- **Para compartir** (la que usa la página): `https://docs.google.com/forms/d/e/1FAIpQLSewaa5gUl9sgyhRxQhdpk8LPEfpkT130PWEJqU5w8mZ3pM_Zg/viewform`
+- **Para editarla**: `https://docs.google.com/forms/d/180N16e63CZB4eRw0M9s5eLkg7EKMw4viZPmY6Pf58Y4/edit`
+- **La lista** (planilla): `https://docs.google.com/spreadsheets/d/13O5AFXUbUO9gibh93mW1P1RHvxWdW2Em5WIMKV_GmFI/edit`
+
+`crearListaDeEspera()` no se vuelve a correr nunca. Las otras dos sí, una vez por lote.
 
 ### Cuando abras cupos de un lote
 
