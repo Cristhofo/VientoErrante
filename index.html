@@ -211,15 +211,25 @@ a{ color: inherit; }
   border: 1px solid var(--ink);
   background: var(--ink);
   color: var(--paper);
-  transition: background .18s, color .18s, border-color .18s;
+  font-weight: 600;
+  transition: background .18s, color .18s, border-color .18s, box-shadow .18s;
 }
 .boton:hover{ background: var(--amber); border-color: var(--amber); color: var(--paper); }
+
+/* secundario: mismo peso visual que el sólido, sin robarle el protagonismo */
 .boton.fantasma{
-  background: transparent;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
   color: var(--ink);
-  border-color: var(--rule);
+  border-color: color-mix(in srgb, var(--ink) 55%, transparent);
+  /* refuerza el trazo a 2px sin alterar la altura de la fila */
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent);
 }
-.boton.fantasma:hover{ border-color: var(--ink); background: transparent; color: var(--amber); }
+.boton.fantasma:hover{
+  background: color-mix(in srgb, var(--amber) 12%, transparent);
+  border-color: var(--amber);
+  color: var(--amber);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--amber) 40%, transparent);
+}
 
 .aviso-lote{
   margin-top: 1.8rem;
@@ -641,8 +651,9 @@ a{ color: inherit; }
       <h2>Un año en la pampa magallánica</h2>
       <p class="prose">
         El gaucho sale de la cabaña y cruza las cuatro estaciones recogiendo lo
-        que da la Patagonia: frambuesa en otoño, mate en la nieve, paramela en
-        primavera, calafate en verano. Todo eso termina en la botella. El
+        que da la Patagonia: paramela en primavera, frambuesa y calafate en
+        verano, y el mate para aguantar el invierno. El otoño se va en la
+        espera, que también es parte. Todo eso termina en la botella. El
         capataz, como siempre, va adelante.
       </p>
       <figure class="marco-pelicula">
@@ -665,8 +676,8 @@ a{ color: inherit; }
             La hidromiel es agua y miel fermentadas. Es la bebida alcohólica más
             antigua de la humanidad y la precursora directa de la cerveza: la
             diferencia es que ahí los azúcares vienen del cereal y acá vienen de
-            la abeja. En Chile casi nadie la conoce, y en <strong>Magallanes no hay
-            ninguna otra hidromielera establecida</strong>.
+            la abeja. En Chile casi nadie la conoce, y en Magallanes todavía
+            menos: acá la hidromiel es <strong>territorio por explorar</strong>.
           </p>
           <p class="prose">
             Viento Errante nace de una tesis que se volvió taller. Cada lote se
@@ -675,8 +686,19 @@ a{ color: inherit; }
             «Punto Cero» ya está hecho y es la base de todo lo demás.
           </p>
           <p class="prose">
-            El nombre viene del único que manda acá abajo. Y el de la etiqueta
-            viene con su perro, porque uno no fermenta solo.
+            El nombre viene del único que manda acá abajo. En Magallanes el
+            viento no es clima, es carácter: sopla del oeste casi todos los días
+            del año, dobla las lengas hasta dejarlas creciendo de costado y te
+            obliga a andar inclinado. Nadie le discute — se aprende a trabajar
+            con él. Ese viento es el que enfría, el que seca la pampa y el que
+            trae el olor del calafate antes de que lo veas. Errante porque no se
+            queda quieto nunca, y nosotros tampoco.
+          </p>
+          <p class="prose">
+            El de la etiqueta viene con su perro, porque uno no fermenta solo. El
+            capataz es el schnauzer: sale primero, decide el rumbo, vigila la
+            fermentador desde abajo de la mesa y opina de todo aunque nadie le
+            pregunte. Manda más que el que revuelve el mosto.
           </p>
         </div>
         <figure style="margin:0;">
@@ -770,18 +792,21 @@ a{ color: inherit; }
           <p class="prose">
             Entra la levadura y empieza a comer azúcar. Temperatura estable y
             baja durante semanas, no días: si se acalora aparecen sabores que
-            después no hay cómo sacar. Se fermenta hasta seco, sin azúcar
-            residual — por eso no empalaga.
+            después no hay cómo sacar. Hasta dónde llega depende del lote: el
+            «Punto Cero» va hasta seco, sin azúcar residual, y por eso no
+            empalaga. Pero la miel y la levadura dan para mucho más, así que
+            también se están probando versiones más dulces y más alcohólicas —
+            cada una pide su propio punto de corte.
           </p>
           <div class="ficha">
             <div><span class="clave">Temperatura</span><span class="valor">Estable y baja</span></div>
             <div><span class="clave">Duración</span><span class="valor">Semanas, no días</span></div>
-            <div><span class="clave">Resultado</span><span class="valor">Seco, sin azúcar residual</span></div>
+            <div><span class="clave">Punto final</span><span class="valor">Según el lote — de seco a dulce</span></div>
           </div>
         </div>
         <div class="paso-lamina">
           <img class="lamina" src="imagenes/paso-fermentacion.webp" width="745" height="842" loading="lazy"
-               alt="Grabado: una damajuana de vidrio fermentando sobre una mesa de madera, con airlock burbujeando y el schnauzer dormido debajo.">
+               alt="Grabado: un fermentador de vidrio trabajando sobre una mesa de madera, con airlock burbujeando y el schnauzer dormido debajo.">
         </div>
       </article>
 
@@ -809,7 +834,7 @@ a{ color: inherit; }
         </div>
         <div class="paso-lamina">
           <img class="lamina" src="imagenes/paso-guarda.webp" width="1042" height="759" loading="lazy"
-               alt="Grabado: una damajuana con airlock y líquido ámbar sobre un cajón, en plena pampa magallánica, con las Torres del Paine en el horizonte.">
+               alt="Grabado: un fermentador con airlock y líquido ámbar sobre un cajón, en plena pampa magallánica, con las Torres del Paine en el horizonte.">
         </div>
       </article>
     </div>
@@ -844,12 +869,13 @@ a{ color: inherit; }
   <section class="band variedades" id="variedades">
     <div class="wrap">
       <div class="cabecera-seccion" style="margin-bottom:0;">
-        <p class="eyebrow">Una base, cinco caminos</p>
+        <p class="eyebrow">Cuatro recetas y una puerta abierta</p>
         <h2>Las variedades</h2>
         <p class="prose">
-          Todas parten del mismo session mead en frío y solo cambian en la fase
-          secundaria. Así crece un catálogo artesanal sin arriesgar la
-          consistencia del lote madre. Ninguna está a la venta todavía.
+          Todas nacen del mismo session mead en frío, y de ahí cada una busca su
+          camino: unas suman la fruta o el botánico en la fase secundaria, otras
+          van a pedir cambios desde el mosto mismo. Así crece un catálogo
+          artesanal sin arriesgar el lote madre. Ninguna está a la venta todavía.
         </p>
       </div>
 
@@ -877,9 +903,10 @@ a{ color: inherit; }
           </div>
           <span class="estilo">Melomel de guarda · calafate</span>
           <p class="nota">
-            Calafate magallánico sobre la base ya fermentada: taninos profundos,
-            color violeta intenso y guarda más larga que el session. La variedad
-            con más potencial de bandera regional.
+            Calafate magallánico, la fruta que amarra a cualquiera a esta tierra:
+            taninos profundos, color violeta intenso y vocación de guarda larga.
+            Todavía se está decidiendo en qué momento entra la fruta y cuánta
+            miel lleva detrás. La variedad con más potencial de bandera regional.
           </p>
         </article>
 
@@ -917,17 +944,22 @@ a{ color: inherit; }
           <img class="lamina" src="imagenes/var-loquevenga.webp" width="1100" height="813" loading="lazy"
                alt="Grabado: el schnauzer solo en un bosque de lengas, olfateando entre las raíces, con barba de viejo colgando de las ramas y digüeñes anaranjados creciendo en la corteza.">
           <div class="variedad-titulo">
-            <h3>Lo que Venga</h3>
-            <span class="estado">Próximamente</span>
+            <h3>Rastro Abierto</h3>
+            <span class="estado">Siempre en busca</span>
           </div>
-          <span class="estilo">Sin receta todavía · lo que dé el bosque</span>
+          <span class="estilo">Serie abierta · una receta nueva por temporada</span>
           <p class="nota">
-            No tiene fórmula porque todavía no sabemos qué va a encontrar. El
-            bosque de lengas guarda cosas que casi nadie ha fermentado nunca: el
-            digüeñe que brota en las ramas después de la lluvia, la barba de viejo
-            que cuelga y huele a humedad limpia, frutos que aparecen tres semanas
-            al año y desaparecen. Cada temporada el capataz sale a olfatear el
-            monte y algo trae. De ahí va a salir la próxima.
+            Las cuatro de arriba no son la lista final: son las que llevan más
+            camino recorrido. Esta quinta existe para que la lista nunca se
+            cierre. La búsqueda pasa por el bosque de lenga de la Patagonia
+            austral — el de los digüeñes anaranjados brotando en las ramas y la
+            barba de viejo colgando de los troncos. Ninguno de los dos va a
+            terminar en el macerador; el digüeñe, si acaso, tiene lo suyo por el
+            lado de las levaduras salvajes que lo habitan. Pero de un
+            bosque así uno vuelve con ideas: un fruto que aparece tres semanas al
+            año, una raíz, un fermento que nadie por acá ha probado. El capataz
+            sale a olfatear el monte y algo trae. De ahí va a salir la próxima, y
+            la siguiente.
           </p>
         </article>
       </div>
