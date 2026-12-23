@@ -84,10 +84,10 @@ img{max-width:100%;height:auto}
 .proceso{border-top:1px solid var(--rule)}
 .cab{margin-bottom:clamp(2rem,5vw,3rem)}
 .cab h2{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.05;margin:.5rem 0 .9rem}
-.frio{margin-top:2rem;font-family:var(--font-display);font-style:italic;font-size:clamp(1.15rem,2.4vw,1.5rem);color:var(--amber);padding-left:1.1rem;border-left:2px solid var(--amber);max-width:34ch;line-height:1.3}
 
 .etapas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,2.6vw,2rem)}
 .etapas img{display:block;width:100%;height:auto;margin-bottom:.9rem}
+.etapas .n{display:block;font-family:var(--font-display);font-style:italic;font-size:2.2rem;line-height:1;color:var(--amber);margin-bottom:.35rem}
 .etapas b{display:block;font-family:var(--font-display);font-size:1.3rem;line-height:1.2;margin-bottom:.25rem}
 .etapas span{color:var(--ink-soft);font-size:.97rem;line-height:1.5;display:block}
 
@@ -118,7 +118,7 @@ img{max-width:100%;height:auto}
 @media(max-width:620px){
 .band{padding-block:2.6rem}.heroe{padding-block:1.6rem 2.2rem}.cab{margin-bottom:1.4rem}
 .heroe-grid{gap:1.2rem}.heroe-sello{width:min(50vw,200px)}
-.etapas{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 1rem}.etapas img{margin-bottom:.6rem}.etapas b{font-size:1.15rem}.etapas span{font-size:.9rem}.bitacora li{grid-template-columns:84px minmax(0,1fr);gap:1rem;padding-block:.9rem}.bitacora img{width:84px;height:84px}
+.etapas{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 1rem}.etapas img{margin-bottom:.6rem}.etapas .n{font-size:1.8rem}.etapas b{font-size:1.15rem}.etapas span{font-size:.9rem}.bitacora li{grid-template-columns:84px minmax(0,1fr);gap:1rem;padding-block:.9rem}.bitacora img{width:84px;height:84px}
 .boton{padding:.8rem 1.1rem;letter-spacing:.1em}.acciones{gap:.6rem}}
 
 .revelar{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s cubic-bezier(.22,.61,.36,1)}
@@ -184,8 +184,6 @@ img{max-width:100%;height:auto}
           <p class="prose">
             Un juez le puso <strong>10 de 10 al aroma</strong>. En las notas quedó que
             «su aroma perfuma la sala» y que la burbuja es «delicada, persistente y bien espumante».
-            También pidieron más claridad y más miel en boca: con eso ajusté la receta,
-            que ahora va en <strong>5,9 %</strong>.
           </p>
           <div class="ficha">
             <div><span class="clave">Estilo</span><span class="valor">Hidromiel seca · Dry Mead</span></div>
@@ -205,23 +203,21 @@ img{max-width:100%;height:auto}
         <h2>El frío es el protagonista.</h2>
       </div>
       <ol class="etapas revelar">
-        <li><img src="imagenes/mini-maceracion.webp" width="520" height="520" loading="lazy" alt="Unas manos revuelven la miel en una olla, frente a la pampa."><div><b>Maceración</b><span class="t">Prioriza el sabor y el aroma de la miel.</span></div></li>
-        <li><img src="imagenes/mini-fermentacion.webp" width="520" height="520" loading="lazy" alt="El fermentador burbujea sobre la mesa y el schnauzer duerme debajo."><div><b>Fermentación</b><span class="t">Sin apuro, al ritmo del clima austral.</span></div></li>
-        <li><img src="imagenes/mini-maduracion.webp" width="520" height="520" loading="lazy" alt="El fermentador reposa afuera, con las Torres del Paine al fondo."><div><b>Maduración</b><span class="t">El invierno magallánico trabaja y la bebida se asienta.</span></div></li>
-        <li><img src="imagenes/mini-embotellado.webp" width="520" height="520" loading="lazy" alt="Una botella y una copa servida sobre un cajón de madera."><div><b>Embotellado</b><span class="t">En lotes chicos. La burbuja nace dentro de la botella.</span></div></li>
+        <li><img src="imagenes/mini-maceracion.webp" width="520" height="520" loading="lazy" alt="Unas manos revuelven la miel en una olla, frente a la pampa."><div><i class="n" aria-hidden="true">I</i><b>Mosto</b><span class="t">Prioriza el sabor y el aroma de la miel.</span></div></li>
+        <li><img src="imagenes/mini-fermentacion.webp" width="520" height="520" loading="lazy" alt="El fermentador burbujea sobre la mesa y el schnauzer duerme debajo."><div><i class="n" aria-hidden="true">II</i><b>Fermentación</b><span class="t">Sin apuro, al ritmo del clima austral.</span></div></li>
+        <li><img src="imagenes/mini-maduracion.webp" width="520" height="520" loading="lazy" alt="El fermentador reposa afuera, con las Torres del Paine al fondo."><div><i class="n" aria-hidden="true">III</i><b>Maduración</b><span class="t">El invierno magallánico trabaja y la bebida se asienta.</span></div></li>
+        <li><img src="imagenes/mini-botella.webp" width="520" height="520" loading="lazy" alt="Una botella y una copa servida sobre un cajón de madera."><div><i class="n" aria-hidden="true">IV</i><b>Embotellado</b><span class="t">En lotes chicos. La burbuja nace dentro de la botella.</span></div></li>
       </ol>
-      <p class="frio revelar">El capataz es el schnauzer: vigila el fermentador y opina de todo aunque nadie le pregunte.</p>
     </div>
   </section>
 
   <section class="band viene" id="viene">
     <div class="wrap">
       <div class="cab revelar">
-        <p class="eyebrow">Lo que viene</p>
-        <h2>El cuaderno tiene más ideas que fermentadores.</h2>
+        <h2>Lo que viene</h2>
       </div>
       <ul class="bitacora revelar">
-        <li class="sig"><img src="imagenes/mini-punto-cero.webp" width="300" height="300" loading="lazy" alt="Copa de hidromiel dorada."><div><span class="cuando">En producción</span><b>Punto Cero</b><span class="t">La receta base, buscando más claridad y más miel en boca.</span></div></li>
+        <li class="sig"><img src="imagenes/mini-punto-cero.webp" width="300" height="300" loading="lazy" alt="Copa de hidromiel dorada."><div><span class="cuando">En producción</span><b>Punto Cero</b><span class="t">La receta base: seca, liviana y de burbuja fina.</span></div></li>
         <li><img src="imagenes/mini-hard-mate.webp" width="300" height="300" loading="lazy" alt="Una calabaza de mate y su bolso sobre un banco."><div><span class="cuando">En el cuaderno</span><b>Hard Mate</b><span class="t">Con yerba mate y un toque de dulzor.</span></div></li>
         <li><img src="imagenes/mini-calafate.webp" width="300" height="300" loading="lazy" alt="Una mata de calafate cargada de frutos."><div><span class="cuando">En el cuaderno</span><b>Sangre de la Patagonia</b><span class="t">Con calafate, el fruto de la leyenda: quien lo prueba, vuelve.</span></div></li>
         <li><img src="imagenes/mini-cosecha-austral.webp" width="300" height="300" loading="lazy" alt="Ramas de frambuesa con fruta."><div><span class="cuando">En el cuaderno</span><b>Cosecha Austral</b><span class="t">Con frambuesa y paramela: huerta y pampa en la misma botella.</span></div></li>
