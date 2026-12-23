@@ -122,7 +122,7 @@ Se sacó todo lo que permitiría reproducir la receta:
 - Equipo y marcas
 - Días exactos de fermentación
 
-Lo que sí queda son los argumentos de venta, que no son reproducibles: 100% en frío, nunca sobre 40 °C, sin pasteurizar, fermentado hasta seco, carbonatación natural en botella, ~2 meses de guarda, 5,2–5,5%, 330 cc, sin gluten y el origen.
+Lo que sí queda son los argumentos de venta, que no son reproducibles: 100% en frío, nunca sobre 40 °C, sin pasteurizar, fermentado hasta seco, carbonatación natural en botella, 5,9 %, medalla de plata 2026, 330 cc, sin gluten y el origen.
 
 **Si vuelves a tocar el texto, mantén ese criterio.** Es fácil que se cuele un dato de la bitácora sin darse cuenta.
 
